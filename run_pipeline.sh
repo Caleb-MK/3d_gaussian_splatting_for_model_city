@@ -133,6 +133,11 @@ conda run --no-capture-output -n $GS_ENV ns-train splatfacto \
     --max-num-iterations $MAX_ITERATIONS \
     --steps-per-save 1000 \
     --viewer.quit-on-train-completion True \
+        colmap \
+    --images-path images \
+    --colmap-path "colmap/sparse/Padio 01a_2fps_PointCloud" \
+    --downscale-factor 2 \
+    --load-3D-points True \
     2>&1 | tee "$DATA_DIR/logs/training.log"
 
 echo "✅ Training complete"
